@@ -8,14 +8,32 @@ import ViewPlan from "./pages/ViewPlan";
 
 import ProtectedRoute from "./components/ProtectedRoute";
 import Layout from "./components/MainLayout";
+import PublicNavbar from "./components/PublicNavbar";
 
 function App() {
   return (
     <Routes>
 
       {/* Public Routes */}
-      <Route path="/" element={<Login />} />
-      <Route path="/register" element={<Register />} />
+      <Route
+        path="/"
+        element={
+          <>
+            <PublicNavbar />
+            <Login />
+          </>
+        }
+      />
+
+      <Route
+        path="/register"
+        element={
+          <>
+            <PublicNavbar />
+            <Register />
+          </>
+        }
+      />
 
       {/* Protected Routes */}
       <Route
