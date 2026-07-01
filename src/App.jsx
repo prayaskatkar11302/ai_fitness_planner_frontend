@@ -6,61 +6,32 @@ import Dashboard from "./pages/Dashboard";
 import History from "./pages/History";
 import ViewPlan from "./pages/ViewPlan";
 
-import Navbar from "./components/Navbar";
 import ProtectedRoute from "./components/ProtectedRoute";
-import MainLayout from "./components/MainLayout";
-
+import Layout from "./components/MainLayout";
 
 function App() {
-
   return (
+    <Routes>
 
-    <>
+      {/* Public Routes */}
+      <Route path="/" element={<Login />} />
+      <Route path="/register" element={<Register />} />
 
-      <Navbar />
+      {/* Protected Routes */}
+      <Route
+        element={
+          <ProtectedRoute>
+            <Layout />
+          </ProtectedRoute>
+        }
+      >
+        <Route path="/dashboard" element={<Dashboard />} />
+        <Route path="/history" element={<History />} />
+        <Route path="/plan/:id" element={<ViewPlan />} />
+      </Route>
 
-      <Routes>
-
-        <Route path="/" element={<Login />} />
-        <Route path="/register" element={<Register />} />
-
-        {/*<Route element={<MainLayout />}>*/}
-
-          <Route
-            path="/dashboard"
-            element={
-              <ProtectedRoute>
-                <Dashboard />
-              </ProtectedRoute>
-            }
-          />
-
-          <Route
-            path="/history"
-            element={
-              <ProtectedRoute>
-                <History />
-              </ProtectedRoute>
-            }
-          />
-
-          <Route
-            path="/plan/:id"
-            element={
-              <ProtectedRoute>
-                <ViewPlan />
-              </ProtectedRoute>
-            }
-          />
-
-        {/*</Route>*/}
-
-      </Routes>
-    </>
-
+    </Routes>
   );
-
 }
-
 
 export default App;
