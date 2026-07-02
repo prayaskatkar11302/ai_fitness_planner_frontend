@@ -5,26 +5,44 @@ function PublicNavbar() {
     <nav className="navbar navbar-expand-lg navbar-dark bg-dark">
       <div className="container">
 
-        <Link className="navbar-brand" to="/">
+        <Link className="navbar-brand fw-bold" to="/">
           AI Fitness Planner
         </Link>
 
-        <div className="ms-auto">
+        <button
+          className="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#publicNavbar"
+          aria-controls="publicNavbar"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span className="navbar-toggler-icon"></span>
+        </button>
 
-          <Link
-            to="/"
-            className="btn btn-outline-light me-2"
-          >
-            Login
-          </Link>
+        <div
+          className="collapse navbar-collapse"
+          id="publicNavbar"
+        >
+          <ul className="navbar-nav ms-auto align-items-lg-center">
 
-          <Link
-            to="/register"
-            className="btn btn-success"
-          >
-            Register
-          </Link>
+            <li className="nav-item">
+              <Link className="nav-link" to="/">
+                Login
+              </Link>
+            </li>
 
+            <li className="nav-item ms-lg-3 mt-2 mt-lg-0">
+              <Link
+                to="/register"
+                className="btn btn-success btn-sm"
+              >
+                Register
+              </Link>
+            </li>
+
+          </ul>
         </div>
 
       </div>

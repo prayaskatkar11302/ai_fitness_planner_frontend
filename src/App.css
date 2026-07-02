@@ -1,0 +1,16 @@
+@media (max-width: 768px) {
+  .table {
+    font-size: 14px;
+  }
+
+  .table th,
+  .table td {
+    white-space: nowrap;
+    vertical-align: middle;
+  }
+
+  .btn-sm {
+  width: 100%;
+}
+
+}

@@ -14,34 +14,52 @@ function Navbar() {
     <nav className="navbar navbar-expand-lg navbar-dark bg-dark">
       <div className="container">
 
-        <Link className="navbar-brand" to="/dashboard">
+        <Link className="navbar-brand fw-bold" to="/dashboard">
           AI Fitness Planner
         </Link>
 
-        <div className="ms-auto">
+        <button
+          className="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarContent"
+          aria-controls="navbarContent"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span className="navbar-toggler-icon"></span>
+        </button>
 
-          <Link
-            to="/dashboard"
-            className="btn btn-outline-light me-2"
-          >
-            Dashboard
-          </Link>
+        <div
+          className="collapse navbar-collapse"
+          id="navbarContent"
+        >
+          <ul className="navbar-nav ms-auto align-items-lg-center">
 
-          <Link
-            to="/history"
-            className="btn btn-outline-light me-2"
-          >
-            History
-          </Link>
+            <li className="nav-item">
+              <Link className="nav-link" to="/dashboard">
+                Dashboard
+              </Link>
+            </li>
 
-          <button
-            className="btn btn-danger"
-            onClick={handleLogout}
-          >
-            Logout
-          </button>
+            <li className="nav-item">
+              <Link className="nav-link" to="/history">
+                History
+              </Link>
+            </li>
 
+            <li className="nav-item ms-lg-3 mt-2 mt-lg-0">
+              <button
+                className="btn btn-danger btn-sm"
+                onClick={handleLogout}
+              >
+                Logout
+              </button>
+            </li>
+
+          </ul>
         </div>
+
       </div>
     </nav>
   );

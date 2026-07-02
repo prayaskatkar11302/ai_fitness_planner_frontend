@@ -61,7 +61,7 @@ function History() {
             No fitness plans found.
           </div>
         ) : (
-          <table className="table table-bordered table-hover">
+          <table className="table table-bordered table-hover align-middle">
 
             <thead className="table-dark">
 
@@ -100,21 +100,23 @@ function History() {
                   </td>
 
                   <td>
+                    <div className="d-flex flex-wrap gap-2">
 
-                    <Link
-                      to={`/plan/${plan._id}`}
-                      className="btn btn-primary btn-sm me-2"
-                    >
-                      View
-                    </Link>
+                      <Link
+                        to={`/plan/${plan._id}`}
+                        className="btn btn-primary btn-sm"
+                      >
+                        View
+                      </Link>
 
-                    <button
-                      className="btn btn-danger btn-sm"
-                      onClick={() => deletePlan(plan._id)}
-                    >
-                      Delete
-                    </button>
+                      <button
+                        className="btn btn-danger btn-sm"
+                        onClick={() => deletePlan(plan._id)}
+                      >
+                        Delete
+                      </button>
 
+                    </div>
                   </td>
 
                 </tr>
